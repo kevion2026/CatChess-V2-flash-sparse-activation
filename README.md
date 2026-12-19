@@ -13,6 +13,7 @@ CatChess V2-flash-sparse-activation —— 面向中国象棋（Xiangqi）的超
 | `v2flash_weights.json` | V2 训练/验证详细报告（含路由分布、验证误差、训练历史） | 226,610 | `0b229e121f743454bb14a073d1860dc63363588686aea123a1509268412284c0` |
 | `CatChess-V2-flash.exe` | 提前编译好的 Windows x64 UCI 可执行文件（AVX2/FMA，权重已内嵌，解压即用） | 4,049,408 | `1672f5757de8c3f7af0258d584f2af51c306d4f005e4ca950a2af4c7b06388f9` |
 | `CatChess-V2-flash-windows-x64.zip` | Windows x64 打包文件（含 exe、README、许可证文件） | 1,234,614 | `a14f4444f0605c53c221d8271246bf11ef780965a11f9829fa6fd5e0d7dc0870` |
+| `v2pro_8t_vs_v2flash_timed100_92g.json` | V2-flash vs V2-pro 默认 8 线程等时 100ms 不限深度 92 局完整记录 | 278638 | `b7e595206c744de060a03e8e2fa7e35409182e7a02360fbf2f19d1ca272e15f0` |
 
 合计模型参数：`356,928 + 16 × 13,414 = 622,816`（相比 V6.2 v64 稠密头 371,410，总参数 +67.69%；每叶激活头参数 16,618，比稠密头 14,482 仅 +14.73%）。
 
@@ -47,6 +48,13 @@ CatChess V2-flash-sparse-activation —— 面向中国象棋（Xiangqi）的超
 
 限时 100 ms 口径下 V2-flash 与 v64 均能搜索到 depth 9；V2-flash 约 506k nps，v64 约 547k nps。优化前标量稀疏头只有约 260k nps（depth 8），限时 92 局仅 31.52%；AVX2 向量化后提升到 54.89%。
 
+### 与 V2-pro 默认 8 线程的等时对弈
+
+| 对弈 | 胜 / 和 / 负（V2-flash） | 得分率 | 配对 Bootstrap 95% CI |
+| --- | ---: | ---: | ---: |
+| 限时 100ms 不限深度，92 局（46 开局 × 红黑互换；V2-flash 单线程 vs V2-pro 默认 8 线程） | **7 / 53 / 32** | **36.41%** | [30.98%, 41.85%] |
+
+V2-pro 视角为 32 胜 53 和 7 负（63.59%，95% CI [58.15%, 69.02%]），总用时 627.8 秒；完整 92 局记录见 `v2pro_8t_vs_v2flash_timed100_92g.json`。
 ## 训练数据来源与皮卡鱼声明
 
 本模型的训练数据中包含**来自皮卡鱼的蒸馏评估标签**，具体使用的教师为：
