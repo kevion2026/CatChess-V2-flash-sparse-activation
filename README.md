@@ -1,8 +1,8 @@
-# CatChess V2-flash
+# CatChess V2-flash-sparse-activation
 
-CatChess V2-flash —— 面向中国象棋（Xiangqi）的超稀疏激活树价值网络 UCI 引擎，单线程搜索，总参数 **622,816**，每次评估只激活 **1/16 个专家（6.25%）**。
+CatChess V2-flash-sparse-activation —— 面向中国象棋（Xiangqi）的超稀疏激活树价值网络 UCI 引擎，单线程搜索，总参数 **622,816**，每次评估只激活 **1/16 个专家（6.25%）**。
 
-本仓库是 CatChess V2-flash 的单独发布仓库，包含完整模型权重、训练/验证报告、以及提前编译好的 Windows x64 可执行文件。旧 C++/Go 源码与 Python 训练脚本保留在主项目 `catchess-go` 中。
+本仓库是 CatChess V2-flash-sparse-activation 的单独发布仓库，包含完整模型权重、训练/验证报告、以及提前编译好的 Windows x64 可执行文件。旧 C++/Go 源码与 Python 训练脚本保留在主项目 `catchess-go` 中。
 
 ## 文件与校验
 

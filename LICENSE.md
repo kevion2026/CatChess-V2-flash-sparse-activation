@@ -1,4 +1,4 @@
-# CatChess V2-flash 权重与可执行文件许可 / Weight & Binary Terms
+# CatChess V2-flash-sparse-activation 权重与可执行文件许可 / Weight & Binary Terms
 
 Copyright (c) 2026 kevion2026
 
